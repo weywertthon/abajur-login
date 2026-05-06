@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap">
+</head>
+
+<body>
+
+        <div class="room-glow"></div>
+
+        <div class="scene">
+
+            <!-- ===== LÂMPADA ===== -->
+            <div class="lamp-side">
+                <div class="lamp" onclick="toggleLamp()">
+
+                    <!-- boca preta -->
+                    <div class="lamp-top"></div>
+
+                    <!-- abajur amarelo -->
+                    <div class="shade">
+                        <!-- fio com bolinha na lateral -->
+                        <div class="cord-wrap" id="cord-wrap" onclick="event.stopPropagation(); toggleLamp()">
+                            <div class="cord"></div>
+                            <div class="cord-ball" id="cord-ball"></div>
+                        </div>
+                    </div>
+
+                    <!-- cone de luz -->
+                    <div class="light-cone"></div>
+
+                    <!-- haste -->
+                    <div class="lamp-pole"></div>
+
+                    <!-- base -->
+                    <div class="lamp-foot"></div>
+
+                    <!-- halo no chão -->
+                    <div class="light-pool"></div>
+
+                    <!-- dica -->
+                    <div class="hint">clique para acender 💡</div>
+
+                </div>
+            </div>
+
+            <!-- ===== FORMULÁRIO ===== -->
+            <div class="login-side">
+                <div class="login-card" id="login-card">
+
+                    <h1 class="login-title">Bem-vindo</h1>
+                    <p class="login-sub">Acenda a luz para acessar</p>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <input type="password" id="senha" placeholder="••••••••" autocomplete="current-password" />
+                            <button class="toggle-pass" onclick="toggleSenha()" type="button">
+                                <svg id="eye" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="check-wrap">
+                            <input type="checkbox" /> Lembrar de mim
+                        </label>
+                        <a href="#" class="forgot">Esqueceu a senha?</a>
+                    </div>
+
+                    <button class="btn-login" onclick="entrar()">Entrar</button>
+
+                    <div class="divider">ou</div>
+
+                    <p class="signup">Não tem conta? <a href="#">Criar agora</a></p>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <script src="login.js"></script>
+    </body>
+
+</html>

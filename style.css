@@ -1,0 +1,407 @@
+*, *::before, *::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-off:  #0e0c0a;
+    --bg-on:   #1c1608;
+    --cream:   #f5e6c8;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-off);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+    transition: 1s ease;
+}
+
+body.lit{background: var(--bg-on);}
+
+.room-glow{
+    position: fixed;
+    inset: 0;
+    pointer-events: 0;
+    z-index: 0;
+    transition: background 1s ease;
+}
+
+body.lit .room-glow{
+    background: radial-gradient(ellipse at 22% 50%, rgba(255, 230, 0, 0.12) 0%, transparent 55%);
+}
+/* conteiner principal */
+.scene{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    z-index: 1;
+    width: 860px;
+}
+
+.lamp-side{
+    position: relative;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 20px;
+}
+/* lampada*/
+.lamp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+/* tampa preta de cima*/
+.lamp-top{
+    width: 58px;
+    height: 17px;
+    background: #111;
+    border: 2.5px solid #000;
+    border-radius: 5px 5px 0 0;
+    z-index: 3;
+}
+/* abajur*/
+.shade{
+    position: relative;
+    width: 175px;
+    height: 118px;
+    background: #aaaaa8;
+    border: 2.5px solid #111;
+    clip-path: polygon(14% 0%, 86% 0%, 100% 100%, 0% 100%);
+    z-index: 2;
+    margin-top: -2px;
+    transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+body.lit .shade{
+    background: #ffe600;
+    box-shadow: 0 0 35px rgba(255, 230, 0, 0.5), 
+    0 0 90px rgba(255, 210, 0, 0.2);
+}
+/*cordinha e a bolinha pendurado*/
+.cord-wrap{
+    position: absolute;
+    right: -4px;
+    top: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.cord{
+    width: 2.5px;
+    height: 62px;
+    background: #111;
+    border-radius: 1px;
+}
+
+.cord-ball{
+    width: 13px;
+    height: 13px;
+    background: #111;
+    border-radius: 50%;
+    margin-top: 0;
+    transition: transform 0.15s ease;
+}
+.cord-wrap:hover .cord-ball{
+    transform: translatey(5px);
+}
+/* animacao de puxao*/
+.cord-wrap.pulling .cord-ball{
+    animation: pullAnim 0.35s ease;
+}
+
+@keyframes pullAnim {
+    0% {transform: translateY(0);}
+    40% {transform: translateY(14px);}
+    70% {transform: translateY(-4px);}
+    100%{transform: translateY(0);}
+}
+/* cone de luz*/
+.light-cone{
+    position: absolute;
+    top: 134px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 70px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 180px solid rgba(255, 230, 0, 0);
+    transition: border-top-color 0.8s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.lit .light-cone{
+    border-top-color: rgba(255, 230, 0, 0.05);
+}
+/* haste*/
+.lamp-pole{
+    width: 17px;
+    height: 125px;
+    background: linear-gradient(90deg, #999, #ccc, #bbb, #999);
+    border: 1.5px solid #777;
+    border-radius: 2px;
+    z-index: 1;
+}
+ /* base*/
+.lamp-foot{
+    width: 100px;
+    height: 20px;
+    background: radial-gradient(ellipse, #555 0%, #222 100%);
+    border-radius: 50%;
+    border: 2.5px solid #111
+}
+/* halo no chao*/
+.light-pool{
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 210px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, 255, 230, 0, 0) 0%, transparent 70%;
+    transition: background 0.8s ease;
+    pointer-events: none;
+}
+
+body.lit .light-pool{
+    background: radial-gradient(ellipse, rgba(255, 220, 0, 0.18) 0%, transparent 70%);
+}
+/* msg pra acender*/
+.hint{
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.96rem;
+    color: rgba(255, 220, 80, 0.4);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    animation: hintpulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes hintpulse {
+    0%,100%{opacity: 0.3;}
+    50% {opacity: 1;}
+}
+
+body.lit .hint{display: none;}
+
+.login-side{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-card{
+    width: 100%;
+    max-width: 360px;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+    pointer-events: none;
+}
+
+body.lit .login-card{
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.login-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+ 
+  .login-sub {
+    font-size: 0.82rem;
+    color: rgba(245,230,200,0.38);
+    margin-bottom: 2rem;
+    letter-spacing: 0.03em;
+  }
+ 
+  .form-group { margin-bottom: 1.2rem; }
+ 
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(245,230,200,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+ 
+  .input-wrap { position: relative; }
+ 
+  .input-wrap svg {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    width: 15px; height: 15px;
+    stroke: rgba(200,160,20,0.5);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+ 
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    background: rgba(255,220,60,0.05);
+    border: 1px solid rgba(200,160,20,0.18);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem 0.75rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  }
+ 
+  input::placeholder { color: rgba(245,230,200,0.16); }
+ 
+  input:focus {
+    border-color: rgba(220,180,20,0.55);
+    background: rgba(255,220,60,0.08);
+    box-shadow: 0 0 0 3px rgba(200,160,20,0.1);
+  }
+ 
+  .toggle-pass {
+    position: absolute;
+    right: 10px; top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(200,160,20,0.4);
+    display: flex;
+    padding: 2px;
+    transition: color 0.2s;
+  }
+ 
+  .toggle-pass:hover { color: #c8a010; }
+ 
+  .toggle-pass svg {
+    position: static;
+    transform: none;
+    width: 15px; height: 15px;
+    stroke: currentColor;
+  }
+ 
+  .form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    color: #f0b30d;
+  }
+ 
+  .check-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: rgba(245,230,200,0.3);
+    cursor: pointer;
+  }
+ 
+  .check-wrap input[type="checkbox"] {
+    accent-color: #c89f0c;
+    width: 13px; height: 13px;
+    padding: 0;
+  }
+ 
+  .forgot {
+    font-size: 0.78rem;
+    color: rgba(200,160,20,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+ 
+  .forgot:hover { color: #e8c020; }
+ 
+  .btn-login {
+    width: 100%;
+    padding: 0.85rem;
+    background: linear-gradient(135deg, #b89010, #e0b820, #b89010);
+    background-size: 200% 100%;
+    color: #1a0e00;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-position 0.4s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(200,160,20,0.28);
+  }
+ 
+  .btn-login:hover {
+    background-position: right center;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(200,160,20,0.48);
+  }
+ 
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.3rem 0;
+    color: rgba(245,230,200,0.18);
+    font-size: 0.75rem;
+  }
+ 
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: rgba(200,160,20,0.1);
+  }
+ 
+  .signup {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #d9a90a;
+    margin-top: 1.2rem;
+  }
+ 
+  .signup a {
+    color: #8d6d04;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+ 
+  .signup a:hover { color: #e8c020; }
+
+  @media (max-width: 760px){
+    .scene{flex-direction: column; width: 95vw; gap: 1.5rem;}
+    .lamp-side { width: 100%; padding-top: 10px; }
+    .lamp-pole { height: 60px; }
+    .login-side { width: 100%; }
+    .login-card { max-width: 100%; }
+  }
